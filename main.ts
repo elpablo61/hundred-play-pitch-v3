@@ -1,3 +1,5 @@
+// Finisher: this script writes the game pitch ("Tidekeeper's Light")
+// to entry.txt inside the output directory given by MAKEFUN_OUTPUT_DIR.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -9,5 +11,7 @@ Every night the tide brings a different object from a different wreck, the logbo
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// The pitch lives in entry.txt; bail out rather than writing an empty file.
+if (ENTRY.length === 0) throw new Error("ENTRY is empty, refusing to write");
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 console.log(`wrote ${ENTRY.length} chars to ${join(outDir, "entry.txt")}`);
